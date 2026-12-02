@@ -16,7 +16,7 @@ multiCAD-mcp is an MCP server that lets you control your CAD software using AI a
 ## Features
 
 - **Multiple CAD Support**: Works with AutoCAD®, ZWCAD®, GstarCAD®, and BricsCAD®
-- **7 Unified MCP Tools**: Clean access to **56 CAD commands** for drawing, layers, entities, blocks, and files
+- **8 Unified MCP Tools**: Clean access to **60 CAD commands** for drawing, layers, entities, blocks, text, and files
 - **Block Attributes** (v0.2.0+): Read and write block attribute values
 - **Block Creation**: Create blocks from entities or user selection
 - **Simple command execution**: "Draw a red circle at 50,50 with radius 25" - no complex syntax needed
@@ -85,6 +85,20 @@ multiCAD-mcp provides **7 unified MCP tools** that provide access to **56 differ
 
 > [!TIP]
 > Each tool accepts multiple operations in a single call using a compact shorthand format, reducing API overhead by up to 70%.
+
+### Text Editing and Renumbering (manage_text)
+
+`manage_text` reads and edits existing TEXT and MTEXT in model space. Changes are **preview-only** until the line ends with `|apply`, and each applied change is a single undo step.
+
+```text
+list|layer=P-PARK-NUMB                       # read-only listing
+replace|REV B|REV C|layer=A-ANNO             # preview a find-and-replace
+renumber|P-PARK-NUMB|48|marker=NEW           # preview: NEW -> 48, 48..100 -> 49..101
+renumber|P-PARK-NUMB|48|marker=NEW|apply     # make the change
+renumber|P-PARK-NUMB|49|by=-1                # close a gap after deleting bay 48
+```
+
+Renumbering reads each text once (nothing shifts twice), keeps zero padding and prefixes such as `P007`, and warns about a missing marker or duplicate numbers.
 
 ### Selected Entity Export
 

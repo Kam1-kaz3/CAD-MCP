@@ -23,6 +23,7 @@ from mcp_tools.tools import (
     register_entity_tools,
     register_export_tools,
     register_block_tools,
+    register_text_tools,
 )
 from web.api import api_app, log_handler
 
@@ -69,6 +70,9 @@ def register_all_tools():
 
     register_export_tools(mcp)
     logger.debug("  ✓ Export tools registered")
+
+    register_text_tools(mcp)
+    logger.debug("  ✓ Text tools registered")
 
     logger.info("All MCP tools registered successfully")
 
